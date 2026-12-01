@@ -16,9 +16,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11.1"
-      - name: Unpack zip if present
+      - name: Unpack zip
         run: |
-          if [ -f portalmod.zip ]; then unzip -o portalmod.zip -d work; fi
+          for z in *.zip; do unzip -o "$z" -d work; done
+          sed -i 's/pl\.getEyeHeight()/pl.getEyeHeight(pl.getPose())/g' work/portalmod/src/main/java/com/portalmod/client/PortalRenderer.java
       - name: Build
         run: |
           DIR=$(dirname "$(find . -name build.gradle | head -n 1)")
